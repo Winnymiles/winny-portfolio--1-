@@ -1,165 +1,126 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Award, GraduationCap, Medal, Trophy, Star, BookOpenCheck } from "lucide-react"
+import { SectionHeading } from "./section-heading"
 
-const awards = [
-  {
-    icon: Medal,
-    title: "Carleton University Senate Medal",
-    detail: "Awarded for outstanding academic achievement",
-  },
-  {
-    icon: GraduationCap,
-    title: "Dean's Honour List",
-    detail: "2023 · 2024 · 2025 — Graduated with High Distinction",
-  },
-  {
-    icon: Trophy,
-    title: "IEEE Canadian Foundation Scholarship",
-    detail: "Awarded for academic excellence in electrical & computer engineering",
-  },
-  {
-    icon: Award,
-    title: "Optica Amplify Immersion Scholarship",
-    detail: "Optica Foundation — leadership & research in optics/photonics",
-  },
-  {
-    icon: Award,
-    title: "Claude Bissell Scholarship",
-    detail: "Merit-based academic scholarship",
-  },
-  {
-    icon: Star,
-    title: "Golden Key International Honour Society",
-    detail: "Invitation-only academic honour society",
-  },
-  {
-    icon: BookOpenCheck,
-    title: "Optica Amplify Leadership Program",
-    detail: "Selective leadership program for emerging optics professionals",
-  },
-  {
-    icon: Trophy,
-    title: "IEEE Canada Student Congress",
-    detail: "Delegate — 2023 & 2024",
-  },
+const awards: { title: string; detail: string }[] = [
+  { title: "Carleton University Senate Medal", detail: "Outstanding academic achievement" },
+  { title: "Dean's Honour List", detail: "2023 · 2024 · 2025" },
+  { title: "IEEE Canadian Foundation Scholarship", detail: "ICF Honour · 2025" },
+  { title: "Optica Foundation Amplify Scholarship", detail: "2023" },
+  { title: "Optica Amplify Leadership Program", detail: "Emerging optics professionals" },
+  { title: "Clarence C. Gibson Scholarship", detail: "Carleton University" },
+  { title: "Anthony Whitehead Memorial Award", detail: "Carleton University" },
+  { title: "Murdoch Maxwell MacOdrum Scholarship", detail: "Carleton University" },
+  { title: "Claude Bissell Scholarship", detail: "Merit-based" },
+  { title: "Golden Key International Honour Society", detail: "Invitation only" },
+]
+
+const community: { role: string; org: string; when: string }[] = [
+  { role: "President", org: "Optica Student Chapter, Algonquin College", when: "2022–2026" },
+  { role: "Invited attendee", org: "WISH conference", when: "2026" },
+  { role: "Executive & webmaster", org: "IEEE Ottawa Robotics Competition", when: "" },
+  { role: "Member", org: "IEEE Algonquin Student Branch", when: "" },
+  { role: "Delegate", org: "IEEE Canada Student Congress", when: "2023 & 2024" },
 ]
 
 const education = [
   {
-    degree: "Master of Engineering (M.Eng.)",
+    degree: "MASc, Electrical & Computer Engineering",
     school: "Carleton University",
-    location: "Ottawa, Canada",
-    period: "Expected Dec 2027",
-    focus: "Electrical & Computer Engineering — Optical Communications, Photonics, Semiconductor Devices, High-Speed Systems, Test Engineering",
+    period: "Sept 2026 – Apr 2028 (expected)",
+    focus:
+      "Supervisor: Dr. Christopher Smelser. Courses: advanced topics in electromagnetics, principles of photonics, optical communication systems, silicon photonics, theory of semiconductors.",
   },
   {
-    degree: "Bachelor of Information Technology (BIT)",
+    degree: "Bachelor of Information Technology, Optical Systems & Sensors",
     school: "Carleton University",
-    location: "Ottawa, Canada",
     period: "2022 – 2026",
-    focus: "Optical Systems & Sensors Engineering · GPA 11.88/12 · Dean's List 2023–2025 · Senate Medal",
+    focus: "GPA 11.88/12 · Dean's List 2023–2025 · Senate Medal",
   },
   {
-    degree: "Advanced Diploma",
+    degree: "Advanced Diploma, Photonics & Laser Technology",
     school: "Algonquin College",
-    location: "Ottawa, Canada",
     period: "2022 – 2026",
-    focus: "Photonics and Laser Technology · CGPA 11.98/12",
+    focus: "CGPA 11.98/12 · joint program with Carleton",
   },
   {
-    degree: "Bachelor of Engineering",
-    school: "Technical University of Applied Sciences Würzburg-Schweinfurt (THWS)",
-    location: "Schweinfurt, Germany",
+    degree: "Studies in Business & Engineering",
+    school: "THWS Würzburg-Schweinfurt, Germany",
     period: "2022",
-    focus: "Business & Engineering — Engineering Project Management, Systems Engineering, Operations & Process Optimization, Data Analysis for Engineering, Technical Business Strategy, Cross-Functional Team Collaboration",
+    focus: "Engineering project management, systems engineering, process optimisation",
   },
 ]
 
 export function AwardsEducationSection() {
   return (
-    <section id="awards" className="py-20 md:py-28 relative scroll-mt-24">
-      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-        {/* Awards */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <p className="text-sm tracking-[0.25em] uppercase text-primary mb-3">Recognition</p>
-          <h2 className="font-display text-3xl md:text-5xl font-semibold">Awards & Honours</h2>
-          <div className="w-16 h-[2px] bg-primary mx-auto rounded-full mt-6" />
-        </motion.div>
+    <section id="recognition" className="py-24 md:py-32 scroll-mt-16">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <SectionHeading
+          index="06"
+          label="Recognition & education"
+          title={
+            <>
+              Learning in public, <span className="italic">giving back</span> to the community.
+            </>
+          }
+        />
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-24">
-          {awards.map((a, i) => {
-            const Icon = a.icon
-            return (
-              <motion.div
-                key={a.title}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.4, delay: i * 0.04 }}
-                viewport={{ once: true }}
-                className="card-elevated rounded-2xl p-5"
-              >
-                <div className="rounded-xl bg-primary/10 p-2.5 text-primary w-fit mb-3">
-                  <Icon className="h-5 w-5" />
-                </div>
-                <h3 className="font-display text-sm font-semibold leading-snug mb-1">
-                  {a.title}
-                </h3>
-                <p className="text-xs text-muted-foreground">{a.detail}</p>
-              </motion.div>
-            )
-          })}
-        </div>
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+          {/* Education */}
+          <div className="lg:col-span-7" id="education">
+            <p className="eyebrow mb-6">Education</p>
+            <ol className="border-t border-border">
+              {education.map((e, i) => (
+                <motion.li
+                  key={e.degree}
+                  initial={{ opacity: 0, y: 12 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.4, delay: i * 0.05 }}
+                  viewport={{ once: true }}
+                  className="border-b border-border py-6"
+                >
+                  <p className="font-mono text-xs text-muted-foreground">{e.period}</p>
+                  <h3 className="font-serif text-2xl md:text-3xl leading-tight mt-1">{e.degree}</h3>
+                  <p className="text-sm mt-1">{e.school}</p>
+                  <p className="text-sm text-muted-foreground mt-2 leading-relaxed">{e.focus}</p>
+                </motion.li>
+              ))}
+            </ol>
+          </div>
 
-        {/* Education */}
-        <motion.div
-          id="education"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-14 scroll-mt-24"
-        >
-          <p className="text-sm tracking-[0.25em] uppercase text-primary mb-3">Education</p>
-          <h2 className="font-display text-3xl md:text-5xl font-semibold">Academic Path</h2>
-          <div className="w-16 h-[2px] bg-primary mx-auto rounded-full mt-6" />
-        </motion.div>
-
-        <div className="relative">
-          <div className="absolute left-4 md:left-6 top-2 bottom-2 w-px bg-gradient-to-b from-transparent via-primary/40 to-transparent" />
-          <div className="space-y-6">
-            {education.map((e, i) => (
-              <motion.div
-                key={e.degree + e.school}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.4, delay: i * 0.06 }}
-                viewport={{ once: true }}
-                className="relative pl-12 md:pl-16"
-              >
-                <div className="absolute left-4 md:left-6 top-6 w-3 h-3 -translate-x-1/2 rounded-full bg-primary ring-4 ring-primary/20" />
-                <div className="card-elevated rounded-2xl p-6">
-                  <div className="flex flex-wrap items-start justify-between gap-3 mb-2">
-                    <div>
-                      <h3 className="font-display text-lg font-semibold">{e.degree}</h3>
-                      <p className="text-sm text-primary">{e.school}</p>
-                      <p className="text-xs text-muted-foreground">{e.location}</p>
-                    </div>
-                    <span className="text-xs px-3 py-1 rounded-full bg-primary/5 text-primary border border-primary/30">
-                      {e.period}
+          {/* Awards + community */}
+          <div className="lg:col-span-5 space-y-12">
+            <div>
+              <p className="eyebrow mb-6">Awards & scholarships</p>
+              <ul className="tile !transform-none divide-y divide-border">
+                {awards.map((a) => (
+                  <li key={a.title} className="flex items-baseline justify-between gap-4 px-5 py-3.5">
+                    <span className="text-sm font-medium">{a.title}</span>
+                    <span className="font-mono text-[11px] text-muted-foreground text-right shrink-0 max-w-[45%]">
+                      {a.detail}
                     </span>
-                  </div>
-                  <p className="text-sm text-muted-foreground leading-relaxed">{e.focus}</p>
-                </div>
-              </motion.div>
-            ))}
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div>
+              <p className="eyebrow mb-6">Leadership & community</p>
+              <ul className="space-y-4">
+                {community.map((c) => (
+                  <li key={c.org} className="flex gap-4">
+                    <span className="mt-2 h-2 w-2 rounded-full bg-spectrum shrink-0" />
+                    <div>
+                      <p className="font-serif text-xl leading-tight">
+                        {c.role}, <span className="italic">{c.org}</span>
+                      </p>
+                      {c.when && <p className="font-mono text-xs text-muted-foreground mt-1">{c.when}</p>}
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>

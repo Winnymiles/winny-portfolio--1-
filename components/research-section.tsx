@@ -1,123 +1,193 @@
 "use client"
 
 import { motion } from "framer-motion"
-import { Badge } from "@/components/ui/badge"
-import { Button } from "@/components/ui/button"
-import { ExternalLink } from "lucide-react"
 import Link from "next/link"
+import { ArrowUpRight } from "lucide-react"
+import { SectionHeading } from "./section-heading"
 
 interface ResearchItem {
+  n: string
+  color: string
   title: string
   organization: string
+  people: string
   period: string
   image: string
-  description: string
-  technologies: string[]
-  demoLink?: string
+  imageAlt: string
+  summary: string
+  mine: string[]
+  results?: { value: string; label: string }[]
+  tags: string[]
+  link?: { href: string; label: string }
 }
 
 const items: ResearchItem[] = [
   {
-    title: "MEMS-Based Beam Stabilization for FSO Communication",
-    organization: "National Research Council Canada",
+    n: "A",
+    color: "#6d28d9",
+    title: "Automated strain testing of fibre Bragg gratings",
+    organization: "Carleton Optical Innovation Laboratory (COIL)",
+    people: "With Dr. Christopher Smelser and James Neumann",
+    period: "Oct 2024 – Apr 2025",
+    image: "/project2.jpg",
+    imageAlt: "Fibre-optic component with FC/APC connectors",
+    summary:
+      "Fibre Bragg gratings shift their reflected wavelength when the fibre is stretched. To characterise that response, the strain has to be applied and recorded the same way every time.",
+    mine: [
+      "Built the automation system that applies strain to the fibres",
+      "Controlled the spectral monitoring during each run",
+      "Analysed the results and documented them for the group",
+      "Also characterised 3D-printed aspheric lenses (OSA, power meter, VOA, Zemax)",
+    ],
+    tags: ["FBGs", "OSA", "Python", "Fibre splicing", "Zemax"],
+  },
+  {
+    n: "B",
+    color: "#0ea5e9",
+    title: "Free-space optical link that tracks a drone",
+    organization: "Capstone, continued with the National Research Council Canada",
+    people: "Supervised by Dr. Cheriton and Dr. Almuhtadi",
     period: "Sept 2025 – June 2026",
     image: "/fso-research.jpg",
-    description:
-      "Development and evaluation of a MEMS-based laser beam stabilization system for free-space optical communication. System-level analyses of atmospheric turbulence, transceiver alignment, and rural connectivity hardware validation.",
-    technologies: ["Free-Space Optics", "MEMS", "MATLAB", "Python", "Photodiodes", "Optical Alignment"],
-    demoLink: "https://fso-system-free-space-optical-commu.vercel.app/",
+    imageAlt: "Winny and teammates on the NRC rooftop next to the observatory dome",
+    summary:
+      "A laser link between a ground receiver and a drone. Machine vision finds the drone and steers the beam onto a retroreflector it carries. I presented this work as a poster at Carleton.",
+    mine: [
+      "Designed the target terminal: a weather-sealed, 3D-printed enclosure",
+      "Solar power and Arduino Portenta weather sensors",
+      "A relay-driven lid that protects the retroreflector",
+    ],
+    results: [
+      { value: "4.0 s", label: "lock-on" },
+      { value: "2–20 Gbps", label: "QPSK tested" },
+      { value: "NRC", label: "rooftop drone tracking" },
+    ],
+    tags: ["Free-space optics", "Retroreflector", "Arduino Portenta", "3D printing", "LoRa"],
+    link: { href: "https://fso-system-free-space-optical-commu.vercel.app/", label: "Project site" },
   },
   {
-    title: "ECG-Based Cardiovascular Detection",
+    n: "C",
+    color: "#10b981",
+    title: "ECG denoising for cardiovascular detection",
     organization: "Carleton University — Systems & Computer Engineering",
+    people: "With Sima Soltanpour",
     period: "Sept 2024 – Jan 2026",
     image: "/project1.jpg",
-    description:
-      "Biomedical DSP pipelines for ECG denoising using Wiener and wavelet filtering, integrated with AI-based cardiovascular classifiers on wearable ECG sensors and microcontrollers.",
-    technologies: ["MATLAB", "DSP", "Wavelet Filtering", "Wiener Filtering", "Python", "Wearable Sensors"],
+    imageAlt: "ECG research",
+    summary:
+      "Signal processing for wearable ECG: cleaning noisy recordings so a classifier can detect cardiovascular risk reliably.",
+    mine: [
+      "Wiener and wavelet filtering pipelines in MATLAB",
+      "Analysed datasets and validated algorithm performance",
+    ],
+    tags: ["MATLAB", "DSP", "Wavelets", "Python"],
   },
-  {
-    title: "Optical Characterization & FBG Systems",
-    organization: "Carleton Optical Innovation Laboratory",
-    period: "Oct 2024 – June 2025",
-    image: "/project2.jpg",
-    description:
-      "Optical characterization of fiber Bragg gratings and 3D-printed aspheric lenses using OSA, power meters, VOAs, and oscilloscopes. Multi-lens Zemax optimization and coupling-efficiency measurement.",
-    technologies: ["OSA", "Power Meter", "VOA", "Zemax OpticStudio", "Fiber Splicing", "FBGs"],
-  },
+]
+
+const interests = [
+  "Fibre Bragg gratings",
+  "Silicon photonics",
+  "Optical communications",
+  "Free-space optics",
+  "Optical test automation",
+  "Fibre sensing",
 ]
 
 export function ResearchSection() {
   return (
-    <section id="research" className="py-20 md:py-28 relative scroll-mt-24">
-      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <p className="text-sm tracking-[0.25em] uppercase text-primary mb-3">Research</p>
-          <h2 className="font-display text-3xl md:text-5xl font-semibold">
-            Research Highlights
-          </h2>
-          <div className="w-16 h-[2px] bg-primary mx-auto rounded-full mt-6" />
-        </motion.div>
+    <section id="research" className="py-24 md:py-32 scroll-mt-16 bg-secondary/50 border-y border-border">
+      <div className="mx-auto max-w-7xl px-4 md:px-8">
+        <SectionHeading
+          index="02"
+          label="Research"
+          title={
+            <>
+              Three labs, <span className="italic">one thread:</span> making light measurable.
+            </>
+          }
+        />
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="space-y-6">
           {items.map((r, i) => (
             <motion.article
               key={r.title}
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: i * 0.08 }}
-              viewport={{ once: true }}
-              className="card-elevated rounded-2xl overflow-hidden flex flex-col"
+              transition={{ duration: 0.5 }}
+              viewport={{ once: true, margin: "-60px" }}
+              className="tile !transform-none grid grid-cols-1 md:grid-cols-12 overflow-hidden"
             >
-              <div className="h-44 overflow-hidden bg-secondary">
+              <div
+                className={`md:col-span-5 relative min-h-[240px] bg-secondary ${
+                  i % 2 === 1 ? "md:order-2" : ""
+                }`}
+              >
                 <img
                   src={r.image}
-                  alt={r.title}
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+                  alt={r.imageAlt}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
+                <span
+                  className="absolute top-4 left-4 inline-flex h-9 w-9 items-center justify-center rounded-full font-mono text-sm text-white"
+                  style={{ background: r.color }}
+                >
+                  {r.n}
+                </span>
               </div>
-              <div className="p-6 flex flex-col flex-1">
-                <p className="text-xs tracking-[0.15em] uppercase text-primary mb-2">
-                  {r.organization}
-                </p>
-                <h3 className="font-display text-lg font-semibold mb-3 leading-snug">
-                  {r.title}
-                </h3>
-                <p className="text-sm text-muted-foreground mb-4 flex-1">{r.description}</p>
-                <div className="flex flex-wrap gap-1.5 mb-3">
-                  {r.technologies.map((t) => (
-                    <Badge
-                      key={t}
-                      variant="outline"
-                      className="bg-primary/5 text-foreground/85 border-primary/25 text-[11px]"
-                    >
-                      {t}
-                    </Badge>
-                  ))}
+
+              <div className="md:col-span-7 p-6 md:p-10 flex flex-col">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span className="eyebrow" style={{ color: r.color }}>
+                    {r.organization}
+                  </span>
                 </div>
-                <div className="flex items-center justify-between gap-3">
-                  <p className="text-xs text-muted-foreground">{r.period}</p>
-                  {r.demoLink && (
-                    <Button
-                      asChild
-                      size="sm"
-                      variant="ghost"
-                      className="text-primary h-8 px-2"
+                <h3 className="font-serif text-3xl md:text-4xl leading-tight mt-3">{r.title}</h3>
+                <p className="text-sm text-muted-foreground mt-2">
+                  {r.people} · <span className="font-mono">{r.period}</span>
+                </p>
+
+                <p className="mt-5 text-foreground/85 leading-relaxed">{r.summary}</p>
+
+                <p className="eyebrow mt-6 mb-2">My part</p>
+                <ul className="space-y-1.5 text-sm text-foreground/85">
+                  {r.mine.map((m) => (
+                    <li key={m} className="flex gap-3">
+                      <span className="mt-2 h-1 w-3 shrink-0 rounded-full" style={{ background: r.color }} />
+                      <span>{m}</span>
+                    </li>
+                  ))}
+                </ul>
+
+                {r.results && (
+                  <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-5">
+                    {r.results.map((s) => (
+                      <div key={s.label}>
+                        <p className="font-serif text-xl sm:text-2xl md:text-3xl whitespace-nowrap">{s.value}</p>
+                        <p className="text-xs text-muted-foreground">{s.label}</p>
+                      </div>
+                    ))}
+                    <p className="col-span-3 text-[11px] font-mono text-muted-foreground">
+                      Team results
+                    </p>
+                  </div>
+                )}
+
+                <div className="mt-6 flex flex-wrap items-center gap-2">
+                  {r.tags.map((t) => (
+                    <span key={t} className="font-mono text-[11px] px-2.5 py-1 rounded-full border border-border">
+                      {t}
+                    </span>
+                  ))}
+                  {r.link && (
+                    <Link
+                      href={r.link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="ml-auto inline-flex items-center gap-1 text-sm font-medium hover:underline underline-offset-4"
                     >
-                      <Link
-                        href={r.demoLink}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        <ExternalLink className="mr-1.5 h-3.5 w-3.5" /> Live Demo
-                      </Link>
-                    </Button>
+                      {r.link.label} <ArrowUpRight className="h-4 w-4" />
+                    </Link>
                   )}
                 </div>
               </div>
@@ -125,37 +195,15 @@ export function ResearchSection() {
           ))}
         </div>
 
-        {/* Research interests strip */}
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          viewport={{ once: true }}
-          className="mt-14 card-elevated rounded-2xl p-6 md:p-8"
-        >
-          <h3 className="font-display text-xl font-semibold mb-4 text-center">
-            Research Interests
-          </h3>
-          <div className="flex flex-wrap justify-center gap-2">
-            {[
-              "Silicon Photonics",
-              "Optical Communications",
-              "Semiconductor Test Engineering",
-              "MEMS",
-              "Fiber Optics",
-              "Free-Space Optics",
-              "Machine Learning for Optics",
-              "High-Speed Systems",
-            ].map((t) => (
-              <span
-                key={t}
-                className="text-sm px-4 py-1.5 rounded-full bg-primary/10 text-foreground/90 border border-primary/30"
-              >
-                {t}
-              </span>
-            ))}
-          </div>
-        </motion.div>
+        <div className="mt-14 flex flex-wrap items-center gap-3">
+          <span className="eyebrow mr-2">Interests</span>
+          {interests.map((t, i) => (
+            <span key={t} className="font-serif text-xl md:text-2xl">
+              {t}
+              {i < interests.length - 1 && <span className="text-muted-foreground"> /</span>}
+            </span>
+          ))}
+        </div>
       </div>
     </section>
   )

@@ -1,176 +1,63 @@
 "use client"
 
-import type React from "react"
-import { useState } from "react"
 import { motion } from "framer-motion"
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
-import { Textarea } from "@/components/ui/textarea"
-import { Button } from "@/components/ui/button"
-import { Mail, MapPin, Linkedin, Github, Download } from "lucide-react"
 import Link from "next/link"
+import { ArrowUpRight, ArrowDown } from "lucide-react"
+
+const links = [
+  { label: "Email", value: "kameniwinny@ieee.org", href: "mailto:kameniwinny@ieee.org" },
+  { label: "LinkedIn", value: "winny-kameni", href: "https://www.linkedin.com/in/winny-kameni-194349185/" },
+  { label: "GitHub", value: "Winnymiles", href: "https://github.com/Winnymiles" },
+]
 
 export function ContactSection() {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  })
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
-
-  const handleSubmit = (e: React.FormEvent) => {
-    e.preventDefault()
-    const subject = encodeURIComponent(formData.subject || "Message from Portfolio")
-    const body = encodeURIComponent(
-      `Name: ${formData.name}\nEmail: ${formData.email}\n\nMessage:\n${formData.message}`,
-    )
-    window.location.href = `mailto:kameniwinny@ieee.org?subject=${subject}&body=${body}`
-    setTimeout(() => {
-      setFormData({ name: "", email: "", subject: "", message: "" })
-    }, 100)
-  }
-
   return (
-    <section id="contact" className="py-20 md:py-28 relative scroll-mt-24">
-      <div className="container mx-auto px-4 relative z-10 max-w-6xl">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <p className="text-sm tracking-[0.25em] uppercase text-primary mb-3">Contact</p>
-          <h2 className="font-display text-3xl md:text-5xl font-semibold">Get in Touch</h2>
-          <div className="w-16 h-[2px] bg-primary mx-auto rounded-full mt-6" />
-        </motion.div>
+    <section id="contact" className="scroll-mt-16 px-4 md:px-8 pb-6">
+      <motion.div
+        initial={{ opacity: 0, y: 20 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.6 }}
+        viewport={{ once: true }}
+        className="mx-auto max-w-7xl rounded-[calc(var(--radius)*1.5)] bg-foreground text-background overflow-hidden relative"
+      >
+        <div className="absolute inset-x-0 top-0 h-1 bg-spectrum" aria-hidden />
+        <div className="p-8 md:p-16">
+          <p className="eyebrow !text-background/60">07 — Contact</p>
+          <h2 className="font-serif text-5xl md:text-8xl leading-[0.95] mt-6">
+            Let&apos;s talk <span className="italic text-spectrum">light.</span>
+          </h2>
+          <p className="mt-6 max-w-xl text-background/70 leading-relaxed">
+            Open to research collaborations, optical test and photonics roles, and anyone who wants
+            to get more students into optics. Je parle aussi français.
+          </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
+          <div className="mt-12 grid grid-cols-1 md:grid-cols-3 border-t border-background/15">
+            {links.map((l) => (
+              <Link
+                key={l.label}
+                href={l.href}
+                target={l.href.startsWith("http") ? "_blank" : undefined}
+                rel="noopener noreferrer"
+                className="group flex items-center justify-between gap-4 py-5 md:px-4 md:first:pl-0 border-b md:border-b-0 md:border-r last:border-0 border-background/15"
+              >
+                <div className="min-w-0">
+                  <p className="font-mono text-xs text-background/50">{l.label}</p>
+                  <p className="text-lg truncate">{l.value}</p>
+                </div>
+                <ArrowUpRight className="h-5 w-5 shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            ))}
+          </div>
+
+          <Link
+            href="/winny-kameni-cv.pdf"
+            download
+            className="mt-10 inline-flex items-center gap-2 rounded-full bg-background text-foreground px-6 h-12 text-sm font-medium hover:opacity-90 transition-opacity"
           >
-            <Card className="card-elevated h-full">
-              <CardHeader>
-                <CardTitle className="font-display">Contact Information</CardTitle>
-                <CardDescription>
-                  Open to opportunities in optical test, photonics R&D, and semiconductor
-                  validation.
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-5">
-                <ContactRow
-                  icon={<Mail className="h-5 w-5 text-primary" />}
-                  label="Email"
-                  value="kameniwinny@ieee.org"
-                  href="mailto:kameniwinny@ieee.org"
-                />
-                <ContactRow
-                  icon={<MapPin className="h-5 w-5 text-primary" />}
-                  label="Location"
-                  value="Ottawa, ON, Canada"
-                />
-                <ContactRow
-                  icon={<Linkedin className="h-5 w-5 text-primary" />}
-                  label="LinkedIn"
-                  value="winny-kameni"
-                  href="https://www.linkedin.com/in/winny-kameni-194349185/"
-                />
-                <ContactRow
-                  icon={<Github className="h-5 w-5 text-primary" />}
-                  label="GitHub"
-                  value="Winnymiles"
-                  href="https://github.com/Winnymiles"
-                />
-
-                <Button
-                  asChild
-                  className="w-full mt-4 bg-primary hover:bg-primary/90 text-primary-foreground"
-                >
-                  <Link href="/winny-kameni-cv.pdf" download>
-                    <Download className="mr-2 h-4 w-4" /> Download Resume
-                  </Link>
-                </Button>
-              </CardContent>
-            </Card>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.5 }}
-            viewport={{ once: true }}
-          >
-            <Card className="card-elevated h-full">
-              <CardHeader>
-                <CardTitle className="font-display">Send a Message</CardTitle>
-                <CardDescription>I'll get back to you as soon as possible.</CardDescription>
-              </CardHeader>
-              <CardContent>
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label htmlFor="name" className="text-sm font-medium">Name</label>
-                      <Input id="name" name="name" value={formData.name} onChange={handleChange} placeholder="Your name" required />
-                    </div>
-                    <div className="space-y-2">
-                      <label htmlFor="email" className="text-sm font-medium">Email</label>
-                      <Input id="email" name="email" type="email" value={formData.email} onChange={handleChange} placeholder="Your email" required />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="subject" className="text-sm font-medium">Subject</label>
-                    <Input id="subject" name="subject" value={formData.subject} onChange={handleChange} placeholder="Subject" required />
-                  </div>
-                  <div className="space-y-2">
-                    <label htmlFor="message" className="text-sm font-medium">Message</label>
-                    <Textarea id="message" name="message" value={formData.message} onChange={handleChange} placeholder="Your message" rows={5} required />
-                  </div>
-                  <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                    Send Message
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
-          </motion.div>
+            Download resume <ArrowDown className="h-4 w-4" />
+          </Link>
         </div>
-      </div>
+      </motion.div>
     </section>
-  )
-}
-
-function ContactRow({
-  icon,
-  label,
-  value,
-  href,
-}: {
-  icon: React.ReactNode
-  label: string
-  value: string
-  href?: string
-}) {
-  const inner = (
-    <div className="flex items-center gap-4">
-      <div className="bg-primary/10 p-3 rounded-xl">{icon}</div>
-      <div>
-        <p className="text-xs text-muted-foreground tracking-wider uppercase">{label}</p>
-        <p className="text-sm font-medium">{value}</p>
-      </div>
-    </div>
-  )
-  return href ? (
-    <Link href={href} target={href.startsWith("http") ? "_blank" : undefined} rel="noopener noreferrer" className="block hover:opacity-80 transition-opacity">
-      {inner}
-    </Link>
-  ) : (
-    inner
   )
 }

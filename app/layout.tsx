@@ -1,26 +1,13 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Inter, Space_Grotesk } from "next/font/google"
 import "./globals.css"
+import "./v5.css"
 import { ThemeProvider } from "@/components/theme-provider"
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-})
-
-const spaceGrotesk = Space_Grotesk({
-  subsets: ["latin"],
-  variable: "--font-space-grotesk",
-  display: "swap",
-})
-
 export const metadata: Metadata = {
-  title: "Winny Kameni | Optical Test Engineer",
+  title: "Winny Kameni | Photonics",
   description:
-    "Portfolio of Winny Kameni — Optical Test Engineer specializing in photonics, semiconductor test, and free-space optical communications.",
-  generator: "v0.dev",
+    "Winny Kameni — MASc researcher in photonics at Carleton University and optical test technician at Credo. Fibre Bragg gratings, free-space optics and optical test.",
 }
 
 export default function RootLayout({
@@ -30,8 +17,16 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${inter.variable} ${spaceGrotesk.variable} font-sans`}>
-        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem disableTransitionOnChange={false}>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..700&family=JetBrains+Mono:wght@400;500&display=swap"
+        />
+      </head>
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           {children}
         </ThemeProvider>
       </body>
