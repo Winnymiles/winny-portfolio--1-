@@ -17,22 +17,43 @@ export function Hero() {
         </div>
     
         <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(270px, 1fr))", gap: "16px" }}>
-          {/* portrait */}
-          <div className="rspan2" style={{ position: "relative", minHeight: "500px", borderRadius: "28px", overflow: "hidden", background: "var(--irid)" }}>
-            <svg className="ring" aria-hidden="true" viewBox="0 0 400 400" style={{ position: "absolute", left: "50%", top: "42%", width: "130%", marginLeft: "-65%", marginTop: "-65%", opacity: "0.55" }}>
-              <circle cx="200" cy="200" r="150" fill="none" stroke="#FFFFFF" strokeWidth="1" strokeDasharray="2 8"></circle>
-              <circle cx="200" cy="200" r="118" fill="none" stroke="#FFFFFF" strokeWidth="1"></circle>
-              <circle cx="200" cy="50" r="5" fill="#FFFFFF"></circle>
-              <circle cx="318" cy="200" r="3" fill="#5B3F9E"></circle>
+          {/* intro card: beam profiler readout */}
+          <div className="rspan2" style={{ position: "relative", minHeight: "500px", borderRadius: "28px", overflow: "hidden", background: "#1E1828", color: "#F8F5FB", padding: "26px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "20px" }}>
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
+              <p className="mono" style={{ margin: "0", fontSize: "11px", letterSpacing: "0.14em", color: "rgba(248,245,251,0.6)" }}>BEAM PROFILE · CAM 01</p>
+              <span className="mono" style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontSize: "11px", letterSpacing: "0.1em", color: "rgba(248,245,251,0.6)" }}><span className="live" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#C9A9F0" }}></span>LIVE</span>
+            </div>
+            <svg aria-hidden="true" viewBox="-110 -110 220 220" style={{ width: "100%", height: "auto" }}>
+              <defs>
+                <radialGradient id="heat" cx="0.5" cy="0.5" r="0.5">
+                  <stop offset="0" stopColor="#FFF6E2"></stop>
+                  <stop offset="0.14" stopColor="#F1C88E"></stop>
+                  <stop offset="0.34" stopColor="#C9A9F0"></stop>
+                  <stop offset="0.62" stopColor="#7C5CC4" stopOpacity="0.55"></stop>
+                  <stop offset="1" stopColor="#1E1828" stopOpacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <rect x="-108" y="-108" width="216" height="216" rx="6" fill="none" stroke="#F8F5FB" strokeOpacity="0.14"></rect>
+              <ellipse rx="96" ry="92" fill="url(#heat)">
+                <animate attributeName="rx" values="96;100;96" dur="4s" repeatCount="indefinite"></animate>
+              </ellipse>
+              <ellipse rx="44" ry="42" fill="none" stroke="#F8F5FB" strokeOpacity="0.55" strokeDasharray="3 4"></ellipse>
+              <line x1="-108" y1="0" x2="108" y2="0" stroke="#F8F5FB" strokeOpacity="0.22"></line>
+              <line x1="0" y1="-108" x2="0" y2="108" stroke="#F8F5FB" strokeOpacity="0.22"></line>
+              <path d="M-108 100 C-40 100 -24 100 -14 70 C-6 40 6 40 14 70 C24 100 40 100 108 100" fill="none" stroke="#C9A9F0" strokeWidth="1.4"></path>
+              <text x="48" y="-46" fontFamily="JetBrains Mono, monospace" fontSize="8" fill="#F8F5FB" fillOpacity="0.6">1/e²</text>
             </svg>
-            <img src="/winny-portrait.png" alt="Portrait of Winny Kameni" style={{ position: "absolute", left: "0", right: "0", bottom: "0", width: "100%", height: "92%", objectFit: "cover", objectPosition: "50% 0%" }} />
-            <div className="bob" style={{ position: "absolute", right: "14px", top: "18px", padding: "8px 14px", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(6px)", borderRadius: "999px", fontSize: "13px" }}>Ottawa, Canada</div>
-            <div style={{ position: "absolute", left: "12px", right: "12px", bottom: "12px", background: "#FFFFFF", borderRadius: "18px", padding: "18px 20px" }}>
+            <div className="mono" style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "8px", fontSize: "10px", letterSpacing: "0.08em", color: "rgba(248,245,251,0.55)" }}>
+              <div>D4σ<br /><span style={{ fontSize: "14px", color: "#F8F5FB" }}>312 µm</span></div>
+              <div>CENTROID<br /><span style={{ fontSize: "14px", color: "#F8F5FB" }}>0, 0</span></div>
+              <div>ELLIPT.<br /><span style={{ fontSize: "14px", color: "#F8F5FB" }}>0.98</span></div>
+            </div>
+            <div>
               <p style={{ margin: "0", fontSize: "23px", fontWeight: "600", letterSpacing: "-0.025em" }}>Hello, I'm Winny.</p>
-              <p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.45", color: "#665E72" }}>Photonics researcher · Optical test · Optica chapter president</p>
+              <p style={{ margin: "6px 0 0", fontSize: "14px", lineHeight: "1.45", color: "rgba(248,245,251,0.65)" }}>Photonics researcher · Optical test · Optica chapter president</p>
             </div>
           </div>
-    
+
           {/* now */}
           <div className="lift" style={{ background: "#FFFFFF", borderRadius: "24px", padding: "26px", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "24px" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><p className="mono" style={{ margin: "0", fontSize: "11px", letterSpacing: "0.14em", color: "var(--accent-ink)" }}>NOW</p><svg aria-hidden="true" viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#241C30" strokeWidth="1.4"><path d="M3 12 L16 6 L29 12 L16 18 Z"></path><path d="M8 14.5 V21 C11 24 21 24 24 21 V14.5"></path></svg></div>
